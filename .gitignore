@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+dr_env/
+venv/
+env/
+.env
+
+# Database
+*.db
+*.sqlite3
+
+# IDEs
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# Large Files / Output
+Output images/
+app/static/uploads/
+

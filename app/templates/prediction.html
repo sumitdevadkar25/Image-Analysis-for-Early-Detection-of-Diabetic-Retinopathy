@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetic Retinopathy Detection | RetinaCare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- User Info & Logout -->
+<div class="top-right-logout">
+    <span class="user-info">👤 {{ session['user'] }}</span>
+    <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+</div>
+
+<!-- Main Content -->
+<div class="main-card">
+    
+    <!-- Header -->
+    <h1 class="title">RetinaCare</h1>
+    <p class="subtitle-main">AI-Powered Diabetic Retinopathy Detection System</p>
+
+    <!-- Upload Section -->
+    <form action="/predict" method="post" enctype="multipart/form-data" class="upload-form">
+        <input type="file" id="fileInput" name="file" hidden required accept="image/*">
+        <label for="fileInput" class="file-btn">
+            📁 Select Fundus Image
+        </label>
+        <span id="file-name">No file chosen</span>
+        <button type="submit" class="predict-btn">
+            🔍 Analyze
+        </button>
+    </form>
+
+    <!-- Error Message -->
+    {% if error %}
+        <div class="error">⚠️ {{ error }}</div>
+    {% endif %}
+
+    <!-- Uploaded Image Display -->
+    {% if image %}
+    <div class="result-card fade-in">
+        <h3>📸 Uploaded Fundus Image</h3>
+        <img src="{{ url_for('static', filename='uploads/' + image) }}" alt="Uploaded fundus image" class="fundus-img">
+    </div>
+    {% endif %}
+
+    <!-- Prediction Results -->
+    {% if result %}
+    <div class="result-card fade-in">
+        <h3>📊 Analysis Results</h3>
+        
+        <div class="diagnosis-box">
+            <p><b>🔬 Diagnosis:</b></p>
+            <p style="font-size: 18px; color: var(--primary-color); font-weight: 600; margin-top: 8px;">
+                {{ result }}
+            </p>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <p><b>📈 Confidence Score:</b></p>
+            <p style="font-size: 16px; margin-top: 8px;">{{ confidence }}</p>
+            <div class="confidence-bar">
+                <div class="confidence-fill" style="width: {{ confidence.replace('%', '') }}%"></div>
+            </div>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <p><b>📋 Medical Explanation:</b></p>
+            <p style="margin-top: 10px; line-height: 1.8; color: var(--text-primary);">
+                {{ explanation }}
+            </p>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Info Section -->
+    <div style="margin-top: 40px; padding: 20px; background: var(--light-bg); border-radius: 12px; text-align: center;">
+        <p style="color: var(--text-secondary); font-size: 14px;">
+            💡 <b>Disclaimer:</b> This AI model is a diagnostic aid and should not replace professional medical evaluation. Always consult with an ophthalmologist for accurate diagnosis.
+        </p>
+    </div>
+
+</div>
+
+<!-- JavaScript -->
+<script>
+    const fileInput = document.getElementById("fileInput");
+    const fileName = document.getElementById("file-name");
+
+    fileInput.addEventListener("change", () => {
+        if (fileInput.files.length > 0) {
+            fileName.textContent = fileInput.files[0].name;
+            fileName.style.color = "var(--text-primary)";
+        } else {
+            fileName.textContent = "No file chosen";
+            fileName.style.color = "var(--text-secondary)";
+        }
+    });
+</script>
+
+</body>
+</html>
